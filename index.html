@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ML Dataset Analyzer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <section class="app-card" aria-labelledby="app-title">
+      <header class="app-header">
+        <h1 id="app-title">ML Dataset Analyzer</h1>
+        <p class="subtitle">
+          Upload your dataset, choose your problem type, and define input columns for analysis.
+        </p>
+      </header>
+
+      <form id="dataset-form" class="dataset-form" novalidate>
+        <div class="form-group">
+          <label for="datasetFile">Dataset File (CSV or Excel)</label>
+          <div class="file-upload-row">
+            <input
+              id="datasetFile"
+              name="dataset_file"
+              class="file-input"
+              type="file"
+              accept=".csv,.xls,.xlsx"
+              required
+            >
+            <button type="button" id="file-trigger" class="secondary-btn">Choose File</button>
+          </div>
+          <p id="selected-file-name" class="file-name" aria-live="polite">No file selected</p>
+        </div>
+
+        <div id="available-columns-section" class="form-group columns-section" hidden>
+          <div class="columns-header">
+            <label>Available Columns</label>
+            <button type="button" id="copy-columns-btn" class="secondary-btn copy-btn">Copy All</button>
+          </div>
+          <p class="columns-note">Copy and paste these names into the target/input fields.</p>
+          <div id="available-columns" class="columns-list" aria-live="polite"></div>
+          <div id="columnsContainer"></div>
+        </div>
+
+        <fieldset class="form-group">
+          <legend>Problem Type</legend>
+          <div class="radio-grid">
+            <label class="radio-option">
+              <input type="radio" name="problemType" value="Classification" required>
+              <span>Classification</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="problemType" value="Regression">
+              <span>Regression</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="problemType" value="Clustering">
+              <span>Clustering</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="form-group">
+          <label for="target-column">Target Column</label>
+          <input
+            id="target-column"
+            class="text-input"
+            type="text"
+            placeholder="e.g. price, class_label"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="input-count">Number of Inputs</label>
+          <input
+            id="input-count"
+            class="text-input"
+            type="number"
+            min="1"
+            step="1"
+            placeholder="Enter a positive integer"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label>Input Column Names</label>
+          <div id="dynamic-inputs" class="dynamic-inputs" aria-live="polite"></div>
+        </div>
+
+        <button type="submit" class="primary-btn">Submit</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

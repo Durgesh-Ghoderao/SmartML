@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Model Result</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .result-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .result-card {
+      width: min(980px, 100%);
+      background: #fff;
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+    .result-meta {
+      margin: 8px 0;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .graph-wrap {
+      margin-top: 18px;
+    }
+    .graph-wrap img {
+      width: 100%;
+      max-height: 520px;
+      object-fit: contain;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      background: #fafafa;
+    }
+    .result-actions {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <main class="result-page">
+    <section class="result-card">
+      <h1>Model Result</h1>
+      <p class="result-meta">Best Model: <span id="modelName">-</span></p>
+      <p class="result-meta">Score: <span id="score">-</span></p>
+      <p>Showing sample predictions for visualization (first 50 rows)</p>
+
+      <div class="graph-wrap">
+        <img id="graph" alt="Actual vs Predicted graph">
+      </div>
+
+      <div class="result-actions">
+        <button id="downloadBtn" class="primary-btn" type="button">Download Dataset</button>
+        <button id="backBtn" class="secondary-btn" type="button">Back / Upload New Dataset</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const data = JSON.parse(sessionStorage.getItem("resultData") || "null");
+
+    if (!data) {
+      window.location.href = "index.html";
+    } else {
+      document.getElementById("modelName").innerText = data.model || data.best_model || "-";
+      document.getElementById("score").innerText = data.score || "-";
+
+      const graphElement = document.getElementById("graph");
+      if (data.graph) {
+        graphElement.src = "data:image/png;base64," + data.graph;
+      } else {
+        graphElement.alt = "Graph not available";
+      }
+
+      document.getElementById("downloadBtn").addEventListener("click", () => {
+        if (!data.download_file) {
+          alert("Download file not available.");
+          return;
+        }
+        window.location.href = "http://127.0.0.1:5000/download/" + data.download_file;
+      });
+
+      document.getElementById("backBtn").addEventListener("click", () => {
+        window.location.href = "index.html";
+      });
+    }
+  </script>
+</body>
+</html>
